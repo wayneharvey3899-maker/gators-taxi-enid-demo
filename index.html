@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gator's Taxi — Enid, OK | Interactive Ride &amp; Dispatch Demo</title>
+<meta name="description" content="Tap to preview the Gator's Taxi Enid ride-scheduling and dispatch demo app. Works on any phone, includes Senior Mode, Demo Mode only.">
+<meta name="theme-color" content="#1f6b3a">
+<link rel="canonical" href="https://wayneharvey3899-maker.github.io/gators-taxi-enid-demo/">
+
+<!-- Text-message / social link preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gator's Taxi — Enid, OK">
+<meta property="og:title" content="Gator's Taxi — Enid, OK | Interactive Ride &amp; Dispatch Demo">
+<meta property="og:description" content="Tap to preview the Gator's Taxi Enid ride-scheduling and dispatch demo app. Works on any phone, includes Senior Mode, Demo Mode only.">
+<meta property="og:url" content="https://wayneharvey3899-maker.github.io/gators-taxi-enid-demo/">
+<meta property="og:image" content="https://wayneharvey3899-maker.github.io/gators-taxi-enid-demo/emblem.jpg">
+<meta property="og:image:secure_url" content="https://wayneharvey3899-maker.github.io/gators-taxi-enid-demo/emblem.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="Gator's Taxi Enid, OK emblem">
+<meta name="twitter:card" content="summ&#97;ry_large_image">
+<meta name="twitter:title" content="Gator's Taxi — Enid, OK | Interactive Ride &amp; Dispatch Demo">
+<meta name="twitter:description" content="Tap to preview the Gator's Taxi Enid ride-scheduling and dispatch demo app. Works on any phone, includes Senior Mode, Demo Mode only.">
+<meta name="twitter:image" content="https://wayneharvey3899-maker.github.io/gators-taxi-enid-demo/emblem.jpg">
+<meta name="twitter:image:alt" content="Gator's Taxi Enid, OK emblem">
+<link rel="icon" type="image/jpeg" href="emblem.jpg">
+<link rel="apple-touch-icon" href="emblem.jpg">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="demo-banner">Demo Mode &mdash; Interactive Pitch Preview (No Live Calls/SMS) &bull; All sample data is fictional</div>
+<div class="senior-banner" id="seniorBanner" role="region" aria-label="Senior / Jitterbug Mode">
+  <button id="seniorToggle" type="button" aria-pressed="false" aria-label="Turn Senior / Jitterbug Mode on or off. Makes text and buttons larger with higher contrast.">&#128083; Senior / Jitterbug Mode: OFF</button>
+  <span class="senior-note">Jitterbug-friendly senior design: very large buttons, big high-contrast text, simple one-step screens, and only Name &amp; Phone Number required.</span>
+</div>
+<header>
+  <div class="brand">
+    <img class="emblem" src="emblem.jpg" width="96" height="96" alt="Gator's Taxi Enid, Oklahoma emblem (educational pitch preview)">
+    <h1>Gator's Taxi <small>Enid, Oklahoma</small></h1>
+  </div>
+  <nav id="tabs" aria-label="Main">
+    <button data-tab="book" class="active">Book a Ride</button>
+    <button data-tab="lookup">Check / Cancel Ride</button>
+    <button data-tab="dispatch">Dispatch Board</button>
+  </nav>
+</header>
+<main>
+<section id="tab-book" class="tab active">
+  <div class="card"><h2>Book a Ride</h2>
+  <form id="bookForm" novalidate>
+    <div class="grid2">
+      <label>Your name *<input name="rider_name" required autocomplete="name"></label>
+      <label>Phone number *<input name="rider_phone" type="tel" placeholder="580-555-0100" required autocomplete="tel"></label>
+      <label>Passengers<input name="passengers" type="number" min="1" max="8" value="1" inputmode="numeric"></label>
+    </div>
+    <label>Pickup address *<input name="pickup_address" id="pickup" required></label>
+    <div class="chips" data-target="pickup"></div>
+    <label>Drop-off address *<input name="dropoff_address" id="dropoff" required></label>
+    <div class="chips" data-target="dropoff"></div>
+    <label>Date<input type="date" name="ride_date" id="rideDate"></label>
+    <div><b>Pick-up time</b> <span class="hint">(Central Time; greyed = full or past)</span>
+      <div id="slotGrid" class="slots"></div><input type="hidden" name="time_slot" id="timeSlot"></div>
+    <label class="check"><input type="checkbox" id="roundTrip"> Round trip</label>
+    <div id="returnBox" hidden><b>Return time</b><div id="retGrid" class="slots"></div><input type="hidden" id="retSlot"></div>
+    <label>Accessibility needs (optional)<textarea name="accessibility_notes" rows="2" placeholder="Wheelchair, walker, assistance..."></textarea></label>
+    <label>Special notes (optional)<textarea name="special_notes" rows="2"></textarea></label>
+    <button class="cta big" type="submit">Request Ride</button>
+    <div id="bookMsg" class="msg" role="status"></div>
+  </form></div>
+  <div id="confirmCard" class="card confirm" hidden></div>
+</section>
+
+<section id="tab-lookup" class="tab">
+  <div class="card"><h2>Check / Cancel Ride</h2>
+  <form id="lookupForm" class="row"><input id="lookupQ" placeholder="GT-1234 or phone number" aria-label="Confirmation code or phone number" required><button class="cta">Find My Ride</button></form>
+  <p class="hint">Try a demo code like <b>GT-4101</b>, or tap a recent code below.</p>
+  <div id="recentCodes" class="chips"></div>
+  <div id="lookupMsg" class="msg" role="status"></div><div id="lookupResults"></div></div>
+</section>
+
+<section id="tab-dispatch" class="tab">
+  <div id="kpis" class="kpis"></div>
+  <div class="card"><h3>Drivers <span class="hint">(tap a status to change)</span></h3><div id="fleet" class="fleet"></div></div>
+  <div class="card"><div class="row filters">
+    <label>Date<input type="date" id="fDate"></label>
+    <label>Status<select id="fStatus"><option value="">All</option></select></label>
+    <label class="grow">Search<input id="fQ" placeholder="name, phone, address, code"></label>
+    <button id="fRefresh" class="cta" type="button">Refresh</button>
+    <button id="fAll" type="button" class="sm">All dates</button>
+    <button id="resetDemo" type="button" class="sm bad">Reset Demo Data</button>
+  </div>
+  <div id="dispatchMsg" class="msg" role="status"></div>
+  <div id="rideList"></div></div>
+</section>
+</main>
+<footer>
+  <p>Demo Mode &mdash; Interactive Pitch Preview (No Live Calls/SMS) &bull; Demo data stays on this device only &bull; Times are Central Time</p>
+  <p class="fine">Educational pitch preview. Emblem is an original design shown for demonstration only.</p>
+</footer>
+<script src="app.js"></script>
+</body></html>
